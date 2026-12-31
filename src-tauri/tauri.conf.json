@@ -1,0 +1,56 @@
+{
+  "productName": "NovaShell",
+  "identifier": "app.novashell.terminal",
+  "version": "0.1.0-beta",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "NovaShell",
+        "width": 1200,
+        "height": 760,
+        "minWidth": 760,
+        "minHeight": 500,
+        "decorations": false,
+        "dragDropEnabled": true,
+        "shadow": true,
+        "visible": false,
+        "backgroundColor": "#0c0f17"
+      }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "main-event-listeners",
+          "windows": ["main"],
+          "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+        }
+      ],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "NovaShell",
+    "licenseFile": "../LICENSE",
+    "shortDescription": "轻量级原生 SSH 与 SFTP 桌面终端",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "compression": "lzma"
+      }
+    }
+  }
+}
