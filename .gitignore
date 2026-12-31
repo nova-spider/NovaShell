@@ -1,0 +1,36 @@
+.tools/
+dist/
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+*.exe
+
+# Editor and OS files
+.idea/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Local configuration, credentials and session data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+.ssh/
+*.log
+/portable.flag
+/data/
+/config.json
+novashell-team-workspace.json
+*.part
+*.bak
+/coverage/

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="18" y1="12" x2="238" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132046"/>
+      <stop offset="48%" stop-color="#0b1228"/>
+      <stop offset="100%" stop-color="#070a17"/>
+    </linearGradient>
+    <radialGradient id="nebula" cx="78%" cy="22%" r="64%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#4f7cff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b1228" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#4f7cff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="chevron" x1="48" y1="74" x2="152" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5ce1ff"/>
+      <stop offset="52%" stop-color="#4f8bff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="122" y1="176" x2="206" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38f2ff"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="star" x1="146" y1="40" x2="212" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep space squircle body -->
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#bg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#nebula)"/>
+  <rect x="12.5" y="12.5" width="231" height="231" rx="53.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+
+  <!-- Subtle precision orbital arc -->
+  <path d="M44 190 A98 98 0 0 1 182 42" fill="none" stroke="#60a5fa" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="182" cy="42" r="3.5" fill="#7dd3fc" fill-opacity="0.6"/>
+
+  <!-- Geometric terminal chevron -->
+  <path
+    d="M64 80 L122 128 L64 176"
+    fill="none"
+    stroke="url(#chevron)"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glow)"
+  />
+  <!-- Crisp inner light facet on chevron -->
+  <path
+    d="M64 80 L122 128 L64 176"
+    fill="none"
+    stroke="#e0f2fe"
+    stroke-opacity="0.55"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Command prompt bar -->
+  <rect x="124" y="164" width="70" height="22" rx="11" fill="url(#bar)" filter="url(#glow)"/>
+  <rect x="132" y="168" width="44" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.6"/>
+
+  <!-- 4-point Nova star emblem -->
+  <path
+    d="M179 38 C182 64 192 74 218 77 C192 80 182 90 179 116 C176 90 166 80 140 77 C166 74 176 64 179 38 Z"
+    fill="url(#star)"
+    filter="url(#glow)"
+  />
+  <circle cx="145" cy="51" r="4.5" fill="#7dd3fc" fill-opacity="0.85"/>
+</svg>

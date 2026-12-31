@@ -1,0 +1,36 @@
+{
+  "name": "novashell",
+  "version": "0.1.0-beta",
+  "type": "module",
+  "description": "面向 Windows 的 SSH 终端与远程文件管理工具，集成 SFTP、分屏会话、日志追踪、系统监控和批量巡检。",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build",
+    "package": "tools\\package.cmd",
+    "dev": "vite",
+    "tauri": "tauri",
+    "test": "node --test tests/frontend.test.mjs",
+    "test:resume": "node tests/desktop/resume.mjs",
+    "test:regression": "node tests/desktop/regression.mjs",
+    "test:desktop": "node tests/desktop/run.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6",
+    "lucide-vue-next": "^0.468.0",
+    "vue": "^3.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^6",
+    "playwright-core": "^1.66.1",
+    "typescript": "~5.9.3",
+    "unplugin-auto-import": "^20",
+    "vite": "^7",
+    "vue-tsc": "^3"
+  }
+}
