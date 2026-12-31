@@ -1,0 +1,54 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: checks
+    if: github.repository == 'nova-spider/NovaShell' && vars.SIGNED_RELEASES == 'true'
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify tag and main history
+        run: |
+          node tools/version.mjs
+          if ($LASTEXITCODE) { throw 'Version mismatch' }
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE) { throw 'Tag must point to a commit on main' }
+      - run: npm ci
+      - name: Build signed updater artifacts
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if (!$env:TAURI_SIGNING_PRIVATE_KEY) { throw 'Missing signing key' }
+          npm run package -- --config src-tauri/tauri.release.conf.json
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --locked --test signed_artifact -- --ignored
+      - run: node tools/artifacts.mjs
+      - name: Publish GitHub Release and update feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $flags = if ($tag.Contains('-beta')) { '--prerelease' } else { '--latest' }
+          $assets = (Get-ChildItem .tools/release -File).FullName
+          gh release create $tag --verify-tag --title "NovaShell $($tag.Substring(1))" --notes-file .tools/release-notes.md $flags @assets
+          if ($LASTEXITCODE) { throw 'GitHub Release failed' }
+          node tools/publish-feed.mjs
