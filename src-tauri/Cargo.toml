@@ -1,11 +1,12 @@
 [package]
 name = "novashell"
-version = "0.1.0-beta"
+version = "0.2.0-beta"
 edition = "2021"
 license = "GPL-3.0-only"
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 [dependencies]
+tauri-plugin-updater = "2"
 tauri = { version = "2", features = ["tray-icon"] }
 portable-pty = "0.9"
 russh = { version="0.67.1", default-features=false, features= ["ring", "key-rsa", "key-ecdsa", "key-encryption", "cipher-aes-ctr", "cipher-aes-gcm"] }
@@ -23,6 +24,9 @@ rand = "0.10"
 tauri-plugin-single-instance = "2"
 chrono = { version = "0.4.42", default-features = false, features = ["clock"] }
 serial2 = "0.2"
+[dev-dependencies]
+base64 = "0.23"
+minisign-verify = "0.3"
 [features]
 custom-protocol = ["tauri/custom-protocol"]
 [profile.release]

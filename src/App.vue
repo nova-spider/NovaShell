@@ -59,6 +59,8 @@ import ContextMenu, { type MenuItem } from './ContextMenu.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import QuickBar from './QuickBar.vue'
 import LockOverlay from './LockOverlay.vue'
+import UpdatePanel from './UpdatePanel.vue'
+import { scheduleChecks, updates } from './useUpdates'
 import { askConfirm } from './useConfirm'
 import { pushAlert, useAlerts } from './useAlerts'
 import { formatDuration } from './useTransferHistory'
@@ -159,6 +161,8 @@ const {
 } = useSessions()
 const sidebar = useTemplateRef<InstanceType<typeof HostSidebar>>('sidebar')
 const dockRef = useTemplateRef<InstanceType<typeof RemoteDock>>('dockRef')
+const transferring = () => dockRef.value?.hasActiveTransfers() ?? false
+let stopChecks: (() => void) | undefined
 const tabMenu = useTemplateRef<InstanceType<typeof ContextMenu>>('tabMenu')
 const tabsBar = useTemplateRef<HTMLDivElement>('tabsBar')
 const panesRef = useTemplateRef<HTMLDivElement>('panes')
@@ -1090,6 +1094,7 @@ function onVisibilityChange() {
 let unlistenTrayExit: (() => void) | undefined
 let unlistenClose: (() => void) | undefined
 onMounted(() => {
+  stopChecks = scheduleChecks()
   window.addEventListener('resize', onWindowResize)
   window.addEventListener('online', handleSystemWakeup)
   document.addEventListener('visibilitychange', onVisibilityChange)
@@ -1141,6 +1146,7 @@ onMounted(() => {
   }
 })
 onUnmounted(() => {
+  stopChecks?.()
   unlistenTrayExit?.()
   unlistenClose?.()
   window.removeEventListener('resize', onWindowResize)
@@ -1705,7 +1711,14 @@ onUnmounted(() => {
     @set-lock-pin="lockPin = $event"
     @clear-history="clearCommandHistory(); notify('已清空本地命令历史')"
     @close="dismiss"
-  />
+  >
+    <template #updates>
+      <UpdatePanel :sessions="runningCount" :transferring="transferring" :save="flushDiskSave" />
+    </template>
+  </SettingsDialog>
+  <Modal v-if="updates.prompt && !lockedScreen && !dialog && !choosingClose" title="软件更新" @close="updates.prompt = false">
+    <UpdatePanel compact :sessions="runningCount" :transferring="transferring" :save="flushDiskSave" @close="updates.prompt = false" />
+  </Modal>
   <KeyManagerDialog
     v-if="dialog === 'keys'"
     :current="current"

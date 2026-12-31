@@ -10,6 +10,7 @@ mod remote;
 mod session;
 mod storage;
 mod tray;
+mod updates;
 
 use tauri::{window::Color, Manager};
 
@@ -270,6 +271,8 @@ fn main() {
     }
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| tray::restore(app)))
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(updates::Pending::default())
         .setup(|app| {
             // A missing system tray must never prevent opening or exiting the app.
             if let Err(error) = tray::install(app) {
@@ -296,6 +299,9 @@ fn main() {
         .manage(protocols::SerialSessions::default())
         .manage(flow::Outputs::default())
         .invoke_handler(tauri::generate_handler![
+            updates::check_update,
+            updates::download_update,
+            updates::install_update,
             set_theme,
             win_ready,
             win_start_drag,

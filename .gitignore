@@ -21,6 +21,9 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+*.key.*
+*.dpapi
+*.sig
 *.pfx
 *.p12
 id_rsa
