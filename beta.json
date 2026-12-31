@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0-beta",
+  "notes": "- 在「偏好设置 → 关于与更新」查看版本、发布记录、问题反馈和许可证。\n- 增加每日后台检查、手动检查、Beta 通道、跳过版本和稍后提醒。\n- 支持下载进度、重试和签名验证。安装前提示正在运行的会话与文件传输。\n- 从 0.1 Beta 升级需手动下载安装。绿色版用户可在发布页获取单文件程序。",
+  "pub_date": "2026-12-31T09:20:59.281Z",
+  "size": 5491992,
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/nova-spider/NovaShell/releases/download/v0.2.0-beta/NovaShell_0.2.0-beta_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS3dIdXR5YXNSVmFlOENNN2ZwZnBGYmRtOWJpOFM3bFllb0FvOUMvT0JIM2NsMzRYZ212bTB6OGdWVUs0UjZ2R3ZsVUtCT3NGTnFXK2N0VzAzanBTb3RmRE0yTldzdGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzA4ODU4CWZpbGU6Tm92YVNoZWxsXzAuMi4wLWJldGFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4wLWJldGEKRXNuYVBwYktBTHNCT2dTWW40VXRNZFJGSHRtMmNVUHJJTWR6djFHVmVLdjd6V0lqMzczOVovc2MxT2RUc0x6blk1ZTJYdFdVcytoajFwbkFsTjBTQkE9PQo="
+    }
+  }
+}
