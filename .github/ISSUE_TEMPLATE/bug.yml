@@ -1,0 +1,31 @@
+name: 缺陷反馈
+description: 报告可以复现的异常
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 请隐藏主机、账号、密码、密钥、业务日志和路径。安全漏洞请先阅读 SECURITY.md。
+  - type: input
+    id: version
+    attributes:
+      label: NovaShell 版本、Windows 版本和安装方式
+      placeholder: 0.2.0-beta / Windows 11 x64 / 安装版
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 请用测试数据说明操作步骤和出现频率。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 脱敏后的截图或错误提示

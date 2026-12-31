@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef } from 'vue'
 import { invoke, isTauri } from '@tauri-apps/api/core'
-import { FolderOpen, Keyboard, Lock, Monitor, Moon, Palette, Shield, Sliders, Sun } from 'lucide-vue-next'
+import { FolderOpen, Keyboard, Lock, Monitor, Moon, Palette, Shield, Sliders, Sun, Info } from 'lucide-vue-next'
 import Modal from './Modal.vue'
 import { hashLockPin } from './crypto'
 import { defaultHighlightRules } from './highlight'
@@ -31,7 +31,7 @@ const emit = defineEmits<{
   clearHistory: []
   setLockPin: [pin: { salt: string; hash: string } | null]
 }>()
-const tab = shallowRef<'appearance' | 'behavior' | 'safety' | 'shortcuts'>('appearance')
+const tab = shallowRef<'appearance' | 'behavior' | 'safety' | 'shortcuts' | 'updates'>('appearance')
 const pinDraft = shallowRef('')
 const pinMsg = shallowRef('')
 const defaultLogDir = shallowRef('')
@@ -123,7 +123,7 @@ function resetHighlights() {
 <template>
   <Modal class="settings-modal" title="偏好设置" @close="emit('close')">
     <template #icon><Sliders class="hero-icon" /></template>
-    <div class="settings-tabs settings-tabs-4" role="tablist" aria-label="设置分类">
+    <div class="settings-tabs" role="tablist" aria-label="设置分类">
       <button type="button" role="tab" :aria-selected="tab === 'appearance'" @click="tab = 'appearance'">
         <Palette :size="15" />外观字体
       </button>
@@ -135,6 +135,9 @@ function resetHighlights() {
       </button>
       <button type="button" role="tab" :aria-selected="tab === 'shortcuts'" @click="tab = 'shortcuts'">
         <Keyboard :size="15" />快捷键
+      </button>
+      <button type="button" role="tab" :aria-selected="tab === 'updates'" @click="tab = 'updates'">
+        <Info :size="15" />关于与更新
       </button>
     </div>
 
@@ -395,6 +398,7 @@ function resetHighlights() {
       </div>
     </div>
 
+    <slot v-else-if="tab === 'updates'" name="updates" />
     <div v-else class="stack settings-body shortcuts-list">
       <div class="between">
         <small>点击任意快捷键即可按组合键自定义（须含 Ctrl/Alt 修饰键，Esc 取消）</small>
@@ -418,11 +422,11 @@ function resetHighlights() {
 
 <style scoped>
 .settings-modal {
-  width: min(540px, 94vw);
+  width: min(600px, 94vw);
 }
 .settings-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   border-radius: 9px;

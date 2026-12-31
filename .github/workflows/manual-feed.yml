@@ -1,0 +1,33 @@
+name: Update feed for manually signed releases
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  feed:
+    if: github.repository == 'nova-spider/NovaShell' && vars.SIGNED_RELEASES != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate release metadata and publish beta feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta(\.[0-9]+)?)?$ ]]
+          gh release download "$TAG" -p latest.json -D .tools/release
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import assert from 'node:assert/strict'
+          const {version, platforms} = JSON.parse(readFileSync('.tools/release/latest.json'))
+          assert.equal('v' + version, process.env.TAG)
+          const asset = platforms['windows-x86_64']
+          assert.ok(asset.signature)
+          assert.equal(asset.url, 'https://github.com/nova-spider/NovaShell/releases/download/v' + version + '/NovaShell_' + version + '_x64-setup.exe')
+          JS
+          GITHUB_REF_NAME="$TAG" node tools/publish-feed.mjs

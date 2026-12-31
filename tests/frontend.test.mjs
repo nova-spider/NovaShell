@@ -15,6 +15,7 @@ async function loadModules() {
   })
   try {
     return {
+      updater: await server.ssrLoadModule('/src/useUpdates.ts'),
       logs: await server.ssrLoadModule('/src/logs.ts'),
       model: await server.ssrLoadModule('/src/model.ts'),
       highlight: await server.ssrLoadModule('/src/highlight.ts'),
@@ -32,10 +33,61 @@ async function loadModules() {
   }
 }
 
-const { logs, model, highlight, safety, cryptoUtil, sessions, ssh, transferHistory, diffUtil, codeSyntax, configCheck } = await loadModules()
+const { updater, logs, model, highlight, safety, cryptoUtil, sessions, ssh, transferHistory, diffUtil, codeSyntax, configCheck } = await loadModules()
 const { quickTarget, endpoint, key, profile, importHosts, vaulted, localShells } = model
 const { useSessions } = sessions
 const host = quickTarget('alice@demo.example')
+
+test('update interval, first run and clock changes', () => {
+  const { due, day } = updater
+  assert.ok(due(0, 1))
+  assert.ok(!due(10, day + 9))
+  assert.ok(due(10, day + 10))
+  assert.ok(due(100, 10))
+})
+
+test('update channels, skip, manual retry and signature failure', async t => {
+  mockDesktop(t)
+  const { updates: u, checkUpdate, skip, changeChannel, download, install } = updater
+  const db = new Map()
+  globalThis.localStorage = {getItem: k => db.get(k) ?? null, setItem: (k,v) => db.set(k,v)}
+  t.after(() => {delete globalThis.localStorage})
+  let checks = 0, installs = 0, valid = false
+  mockIPC((cmd,args) => {
+    if (cmd === 'check_update') {
+      checks++
+      return {version: args.beta ? '9.0.0-beta' : '9.0.0', notes:'fixture'}
+    }
+    if (cmd === 'download_update' && !valid) throw Error('signature rejected')
+    if (cmd === 'install_update') installs++
+  })
+  await checkUpdate(true)
+  assert.equal(u.prompt,true)
+  skip()
+  await checkUpdate(true)
+  assert.equal(checks,1)
+  db.delete('updates.attempt.' + u.beta)
+  await checkUpdate(true)
+  assert.equal(u.prompt,false)
+  await checkUpdate()
+  assert.equal(u.phase,'available')
+  const first = u.info.version
+  changeChannel()
+  assert.equal(u.info,undefined)
+  await checkUpdate()
+  assert.notEqual(first,u.info.version)
+  await download()
+  assert.equal(u.phase,'available')
+  assert.match(u.error,/signature rejected/)
+  await install()
+  assert.equal(installs,0)
+  valid = true
+  await download()
+  assert.equal(u.phase,'ready')
+  assert.equal(installs,0)
+  await install()
+  assert.equal(installs,1)
+})
 
 function mockDesktop(t) {
   const calls = []

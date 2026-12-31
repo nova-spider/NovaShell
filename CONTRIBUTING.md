@@ -48,6 +48,8 @@ npm.cmd run test:regression
 
 ## 发布 Windows 版本
 
+0.2 起使用 [版本同步、签名和发布指南](docs/release.md)。PR 会运行版本检查、前端测试、构建和 Rust 测试。下列步骤用于本机验收。
+
 1. 核对 `package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` 版本一致并同步锁文件。完成上述测试。
 2. `.\build.cmd` 生成根目录单文件程序。运行 `npm.cmd run package` 生成中英文 NSIS 安装包，首次运行可能需要联网获取打包工具。
 3. 在干净的 Windows 用户环境验证安装、启动、升级与卸载。核对签名状态，按最终文件生成校验值。

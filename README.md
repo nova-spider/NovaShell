@@ -1,6 +1,10 @@
 <p align="center"><img src="src-tauri/icons/128x128.png" width="80" alt="NovaShell"></p>
 
-# NovaShell 0.1 Beta
+# NovaShell 0.2 Beta
+
+**[下载安装版 · Windows x64](https://github.com/nova-spider/NovaShell/releases/download/v0.2.0-beta/NovaShell_0.2.0-beta_x64-setup.exe)**　·　[下载绿色版](https://github.com/nova-spider/NovaShell/releases/download/v0.2.0-beta/NovaShell-0.2.0-beta.exe)　·　[发布说明与校验值](https://github.com/nova-spider/NovaShell/releases/tag/v0.2.0-beta)　·　[全部版本](https://github.com/nova-spider/NovaShell/releases)
+
+首次使用推荐安装版。0.1 Beta 用户请先退出托盘中的旧版，再手动安装本次更新。
 
 NovaShell 是一款面向 Windows 的开源 SSH 客户端，集成多会话终端、SFTP 文件传输、远程编辑、增量部署、实时日志、Linux 监控和批量巡检。既可以用它维护一台个人服务器，也可以按分组管理多台主机，比较巡检结果，追踪资源告警。
 
@@ -27,7 +31,7 @@ NovaShell 是一款面向 Windows 的开源 SSH 客户端，集成多会话终�
 
 ## 界面预览
 
-以下截图来自 NovaShell 0.1 Beta 的本机测试环境，主机、日志与监控数据均为测试样例。点击图片可查看原图。
+以下截图来自 NovaShell 0.2 Beta 的本机测试环境，主机、日志与监控数据均为测试样例。点击图片可查看原图。
 
 | 工作台 · 查看连接与网络延迟 | 分屏终端 · 并排操作两个会话 |
 | --- | --- |
@@ -166,10 +170,18 @@ npm.cmd run test:regression
 
 ## 安装与首次连接
 
-1. 从项目 Releases 获取 Windows x64 安装包，例如 `NovaShell_0.1.0-beta_x64-setup.exe`。若尚未发布，请按下方步骤从源码构建。安装向导按当前用户安装，缺少 WebView2 时需联网补装。
+1. 从 [GitHub Releases](https://github.com/nova-spider/NovaShell/releases) 获取 Windows x64 安装包，例如 `NovaShell_0.2.0-beta_x64-setup.exe`。若尚未发布，请按下方步骤从源码构建。安装向导按当前用户安装，缺少 WebView2 时需联网补装。
 2. 点击「新建连接」，在主机地址栏粘贴 `ssh -p 2222 demo@server.example.com`，替换为自己的服务器信息，选择密码或私钥登录。
 3. 首次连接前向管理员核对主机指纹。已保存的主机单击选中，双击或按 Enter 连接，F2 重命名。
 4. 在右侧打开 SFTP、监控或隧道。监控数据取决于远端系统、可用命令和账号权限。
+
+## 关于与更新
+
+从 0.1 Beta 升级需手动下载安装。自 0.2 Beta 起，在「偏好设置 → 关于与更新」中可以手动检查、选择更新通道和查看[版本记录](CHANGELOG.md)。Beta 构建首次默认接收测试版，关闭后只检查稳定版。若通道尚无更新清单，可直接查看发布页。
+
+![关于与更新页面](docs/screenshots/settings-updates.png)
+
+后台检查默认每天一次，可关闭。发现更新后可以稍后提醒或跳过该版本，手动检查仍可找回。下载完成后验证签名，确认安装时会退出应用，请先保存编辑内容并完成传输。绿色版用户可从发布页下载单文件程序自行替换。
 
 ## 从源码构建
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { version } from '../package.json'
+import { displayVersion } from './useUpdates'
 import { computed, nextTick, shallowRef, useTemplateRef, ref } from 'vue'
 import {
   ArrowDownUp,
@@ -402,7 +402,7 @@ defineExpose({
       <button @click="emit('batch')"><TerminalSquare />批量巡检</button>
       <button @click="emit('keys')"><KeyRound />密钥管理</button>
       <button @click="emit('transfer')"><ArrowDownUp />导入与导出</button>
-      <button @click="emit('settings')"><Settings2 />偏好设置<small>v{{ version.replace(/\.0-beta$/, ' Beta') }}</small></button>
+      <button @click="emit('settings')"><Settings2 />偏好设置<small>v{{ displayVersion }}</small></button>
     </div>
     <ContextMenu ref="menu" />
   </aside>

@@ -257,7 +257,10 @@ function refreshFiles(id: string) {
   fileRefs.get(id)?.invalidate()
   fileRefs.get('second-' + id)?.invalidate()
 }
-defineExpose({ uploadToActive, openRemotePath, refreshFiles })
+function hasActiveTransfers() {
+  return [...fileRefs.values()].some(panel => panel.hasActiveTransfers?.())
+}
+defineExpose({ uploadToActive, openRemotePath, refreshFiles, hasActiveTransfers })
 </script>
 <template>
   <div
